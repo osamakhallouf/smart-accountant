@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحاسب الذكي — برنامج محاسبة لمحلك</title>
+<meta name="description" content="برنامج محاسبة عربي يعمل بدون إنترنت: فواتير بيع وشراء، مخزون، ديون بالليرة والدولار، تقارير وأرباح، ونسخ احتياطي تلقائي.">
+<style>
+  :root{
+    --brand:#7C2D4A; --brand-dark:#5E1F37; --brand-soft:#F8EEF2; --brand-line:#E9CFD9;
+    --ink:#2A1F24; --muted:#6F636A; --line:#E7E1DF; --bg:#FAF8F7; --card:#FFFFFF;
+    --ok:#15803D; --ok-bg:#E8F5EC; --warn:#7A4300; --warn-bg:#FDF3E1;
+    --shadow:0 18px 50px rgba(42,31,36,.10); --shadow-sm:0 6px 20px rgba(42,31,36,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:800;border-radius:12px;padding:13px 22px;border:1px solid transparent;cursor:pointer;text-decoration:none;font-size:15px;transition:.15s}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow-sm)}
+  .btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px)}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{background:var(--brand-soft);border-color:var(--brand-line)}
+  .btn svg{width:18px;height:18px}
+
+  header.nav{position:sticky;top:0;z-index:30;background:rgba(250,248,247,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;gap:14px;padding:12px 20px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px}
+  .logo .mark{width:38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:var(--shadow-sm)}
+  .nav .spacer{flex:1}
+  .nav .links{display:flex;gap:20px;color:var(--muted);font-weight:600;font-size:14px}
+  .nav .links a{text-decoration:none}
+  .nav .links a:hover{color:var(--brand)}
+  @media(max-width:720px){.nav .links{display:none}}
+
+  .hero{padding:72px 0 40px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);color:var(--brand-dark);border:1px solid var(--brand-line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;margin-bottom:22px}
+  .hero h1{font-size:clamp(30px,5.2vw,50px);line-height:1.2;margin:0 0 16px;font-weight:900;letter-spacing:-.5px}
+  .hero h1 .hl{color:var(--brand)}
+  .hero p.sub{font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:620px;margin:0 auto 30px}
+  .hero .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero .os{margin-top:14px;color:var(--muted);font-size:13.5px;font-weight:600}
+  .trust{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:14px;font-weight:600}
+  .trust span{display:inline-flex;align-items:center;gap:7px}
+  .trust svg{width:17px;height:17px;color:var(--ok)}
+
+  /* app window mockup */
+  .shot{margin:48px auto 0;max-width:860px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .shot .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+  .shot .bar i{width:11px;height:11px;border-radius:50%;background:#E3DCDF;display:inline-block}
+  .shot .bar .title{margin-inline-start:12px;font-size:13px;font-weight:700;color:var(--muted)}
+  .shot .body{display:grid;grid-template-columns:180px 1fr;min-height:300px}
+  .shot .side{background:var(--brand);color:#fff;padding:18px 14px;font-size:13.5px}
+  .shot .side .me{font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+  .shot .side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+  .shot .side li{padding:9px 11px;border-radius:9px;opacity:.85}
+  .shot .side li.on{background:rgba(255,255,255,.16);opacity:1;font-weight:700}
+  .shot .main{padding:20px}
+  .shot .main h4{margin:0 0 14px;font-size:15px}
+  .shot .row{display:flex;justify-content:space-between;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:13.5px;background:#fff}
+  .shot .row b{color:var(--brand-dark)}
+  .shot .total{display:flex;justify-content:space-between;padding:14px 12px;border-radius:10px;margin-top:12px;background:var(--brand-soft);border:1px solid var(--brand-line);font-weight:800}
+  @media(max-width:620px){.shot .body{grid-template-columns:1fr}.shot .side{display:none}}
+
+  section{padding:56px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 38px}
+  .sec-head h2{font-size:clamp(24px,3.6vw,34px);margin:0 0 10px;font-weight:900}
+  .sec-head p{color:var(--muted);margin:0;font-size:16px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm)}
+  .feat .ic{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+  .feat .ic svg{width:23px;height:23px}
+  .feat h3{margin:0 0 7px;font-size:17px;font-weight:800}
+  .feat p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .steps{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:860px){.grid4{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.grid4{grid-template-columns:1fr}}
+  .step{text-align:center;padding:10px}
+  .step .n{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;margin:0 auto 12px}
+  .step h4{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14px}
+
+  .note{display:flex;gap:12px;align-items:flex-start;max-width:720px;margin:28px auto 0;background:var(--warn-bg);border:1px solid #F3DDB0;color:var(--warn);border-radius:14px;padding:16px 18px;font-size:14.5px}
+  .note svg{flex:none;width:20px;height:20px;margin-top:2px}
+  .note b{color:#5c3200}
+
+  .download{background:var(--brand);color:#fff;text-align:center}
+  .download h2{font-size:clamp(24px,3.6vw,34px);margin:0 0 10px;font-weight:900}
+  .download p{color:#F2DCE4;margin:0 auto 26px;max-width:540px}
+  .download .btn-primary{background:#fff;color:var(--brand-dark)}
+  .download .btn-primary:hover{background:#fdf3f6}
+  .download .mini{margin-top:14px;color:#E6C9D5;font-size:13px}
+
+  footer{padding:34px 0;text-align:center;color:var(--muted);font-size:14px}
+  footer .f-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  footer a{color:var(--brand);text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="logo"><span class="mark">م</span> المحاسب الذكي</div>
+    <div class="spacer"></div>
+    <nav class="links">
+      <a href="#features">المزايا</a>
+      <a href="#how">كيف يعمل</a>
+      <a href="#start">خطوات البدء</a>
+    </nav>
+    <a class="btn btn-primary" href="#download">تحميل البرنامج</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">● يعمل بدون إنترنت — بياناتك تبقى على جهازك</span>
+    <h1>محاسبة محلّك،<br><span class="hl">بسيطة وبالعربي</span></h1>
+    <p class="sub">برنامج لإدارة فواتير البيع والشراء، المخزون، الديون بالليرة والدولار، والتقارير اليومية — كل شي على جهازك، بدون اشتراك شهري ولا إنترنت.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        تحميل لويندوز
+      </a>
+      <a class="btn btn-ghost" href="#how">شوف كيف بيشتغل</a>
+    </div>
+    <p class="os">يعمل على Windows 10 و 11</p>
+
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> بدون إنترنت</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> نسخ احتياطي تلقائي</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> بالليرة والدولار</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> واجهة عربية كاملة</span>
+    </div>
+
+    <!-- app preview mockup -->
+    <div class="shot" aria-hidden="true">
+      <div class="bar"><i></i><i></i><i></i><span class="title">المحاسب الذكي — فاتورة بيع</span></div>
+      <div class="body">
+        <div class="side">
+          <div class="me"><span class="mark" style="width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.18);display:grid;place-items:center">م</span> القائمة</div>
+          <ul>
+            <li class="on">بيع</li>
+            <li>شراء</li>
+            <li>المخزون</li>
+            <li>العملاء والموردون</li>
+            <li>اليومية والتقارير</li>
+          </ul>
+        </div>
+        <div class="main">
+          <h4>فاتورة بيع — بيع-000124</h4>
+          <div class="row"><span>فلتر زيت × 2</span><b>24,000 ل.س</b></div>
+          <div class="row"><span>شمعة احتراق × 4</span><b>18,000 ل.س</b></div>
+          <div class="row"><span>زيت محرك 1 لتر</span><b>40,000 ل.س</b></div>
+          <div class="total"><span>الإجمالي</span><span>82,000 ل.س</span></div>
+          <div class="row" style="margin-top:10px;background:var(--brand-soft);border-color:var(--brand-line)"><span>الرصيد الحالي لأبو أحمد</span><b>عليه 150,000 ل.س</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>كل شي بتحتاجه لمحلك</h2>
+      <p>مصمّم لمحلات قطع الغيار، السمانة، الأدوات، والموبايلات — سهل حتى لو مو تقني.</p>
+    </div>
+    <div class="grid">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg></div>
+        <h3>فواتير بيع وشراء</h3>
+        <p>افوتر بسرعة، نقدي أو بالدين، مع طباعة الفاتورة ومرتجعاتها.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7L12 3 4 7l8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/></svg></div>
+        <h3>إدارة المخزون</h3>
+        <p>كل صنف وكميته وتكلفته، وتنبيه عند نقص البضاعة، وجرد سهل.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2 0 0 1 5 0c0 1.5-2.5 1.5-2.5 3"/></svg></div>
+        <h3>ديون بالليرة والدولار</h3>
+        <p>رصيد كل زبون ومورّد بالعملتين، وكشف حساب، وتسديد الدفعات.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>تقارير وأرباح</h3>
+        <p>مبيعات اليوم، صافي الربح، حركة الصندوق، وتقارير للفترة اللي بدك ياها.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></div>
+        <h3>نسخ احتياطي تلقائي</h3>
+        <p>البرنامج بياخد نسخة من بياناتك كل يوم، وبترجّعها بضغطة وقت الحاجة.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>صلاحيات ومدير وكاشير</h3>
+        <p>حساب للمدير وحساب للكاشير، وكل حركة مهمة تتسجّل في سجل التدقيق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="steps">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>يشتغل على جهازك، بدون إنترنت</h2>
+      <p>كل البيانات على كمبيوتر محلّك. ما في سحابة، ما في اشتراك شهري، ولا بيوقف إذا قطع النت.</p>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>خطوات البدء</h2>
+      <p>من التحميل للتفعيل بأقل من خمس دقائق.</p>
+    </div>
+    <div class="grid4">
+      <div class="step"><div class="n">1</div><h4>حمّل وثبّت</h4><p>نزّل المثبّت وشغّله. التثبيت بضغطة وحدة.</p></div>
+      <div class="step"><div class="n">2</div><h4>افتح البرنامج</h4><p>عند أول تشغيل بيطلب إعداد بسيط لأول مرة.</p></div>
+      <div class="step"><div class="n">3</div><h4>أدخل مفتاح التفعيل</h4><p>اكتب المفتاح اللي استلمته من البائع.</p></div>
+      <div class="step"><div class="n">4</div><h4>ابدأ العمل</h4><p>سجّل أصنافك وابدأ تفوتر على طول.</p></div>
+    </div>
+
+    <div class="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <div><b>ملاحظة عند أول تثبيت:</b> لأن البرنامج جديد، ويندوز قد يعرض شاشة زرقاء «Windows protected your PC». اضغط <b>More info</b> ثم <b>Run anyway</b> ليكمل التثبيت. هذا طبيعي ولا يعني وجود أي خطر.</div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <div class="wrap">
+    <h2>حمّل المحاسب الذكي</h2>
+    <p>نسخة Windows كاملة. كل مزايا البرنامج، وبتجرّبه على بياناتك مباشرة.</p>
+    <a class="btn btn-primary" href="https://github.com/osamakhallouf/smart-accountant/releases/download/v1.0.0/SmartAccountant-Setup-1.0.0.exe" id="download-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+      تحميل لويندوز (نسخة 1.0.0)
+    </a>
+    <p class="mini">للحصول على مفتاح التفعيل، تواصل مع البائع.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-links">
+      <a href="#features">المزايا</a>
+      <a href="#start">خطوات البدء</a>
+      <a href="#download">تحميل</a>
+    </div>
+    المحاسب الذكي — برنامج محاسبة لمحلّك.
+  </div>
+</footer>
+
+</body>
+</html>
