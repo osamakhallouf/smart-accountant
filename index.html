@@ -45,23 +45,13 @@
   .trust span{display:inline-flex;align-items:center;gap:7px}
   .trust svg{width:17px;height:17px;color:var(--ok)}
 
-  /* app window mockup */
-  .shot{margin:48px auto 0;max-width:860px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
-  .shot .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
-  .shot .bar i{width:11px;height:11px;border-radius:50%;background:#E3DCDF;display:inline-block}
-  .shot .bar .title{margin-inline-start:12px;font-size:13px;font-weight:700;color:var(--muted)}
-  .shot .body{display:grid;grid-template-columns:180px 1fr;min-height:300px}
-  .shot .side{background:var(--brand);color:#fff;padding:18px 14px;font-size:13.5px}
-  .shot .side .me{font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:8px}
-  .shot .side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
-  .shot .side li{padding:9px 11px;border-radius:9px;opacity:.85}
-  .shot .side li.on{background:rgba(255,255,255,.16);opacity:1;font-weight:700}
-  .shot .main{padding:20px}
-  .shot .main h4{margin:0 0 14px;font-size:15px}
-  .shot .row{display:flex;justify-content:space-between;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:13.5px;background:#fff}
-  .shot .row b{color:var(--brand-dark)}
-  .shot .total{display:flex;justify-content:space-between;padding:14px 12px;border-radius:10px;margin-top:12px;background:var(--brand-soft);border:1px solid var(--brand-line);font-weight:800}
-  @media(max-width:620px){.shot .body{grid-template-columns:1fr}.shot .side{display:none}}
+  /* feature strip */
+  .strip{margin:48px auto 0;max-width:860px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-sm);padding:26px 18px}
+  .strip .it{text-align:center}
+  .strip .ic{width:64px;height:64px;border-radius:18px;background:var(--brand-soft);border:1px solid var(--brand-line);color:var(--brand);display:grid;place-items:center;margin:0 auto 10px}
+  .strip .ic svg{width:32px;height:32px}
+  .strip h3{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+  @media(max-width:560px){.strip{grid-template-columns:1fr 1fr;gap:22px 10px}}
 
   section{padding:56px 0}
   .sec-head{text-align:center;max-width:640px;margin:0 auto 38px}
@@ -138,29 +128,11 @@
       <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg> واجهة عربية كاملة</span>
     </div>
 
-    <!-- app preview mockup -->
-    <div class="shot" aria-hidden="true">
-      <div class="bar"><i></i><i></i><i></i><span class="title">المحاسب الذكي — فاتورة بيع</span></div>
-      <div class="body">
-        <div class="side">
-          <div class="me"><span class="mark" style="width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.18);display:grid;place-items:center">م</span> القائمة</div>
-          <ul>
-            <li class="on">بيع</li>
-            <li>شراء</li>
-            <li>المخزون</li>
-            <li>العملاء والموردون</li>
-            <li>اليومية والتقارير</li>
-          </ul>
-        </div>
-        <div class="main">
-          <h4>فاتورة بيع — بيع-000124</h4>
-          <div class="row"><span>فلتر زيت × 2</span><b>24,000 ل.س</b></div>
-          <div class="row"><span>شمعة احتراق × 4</span><b>18,000 ل.س</b></div>
-          <div class="row"><span>زيت محرك 1 لتر</span><b>40,000 ل.س</b></div>
-          <div class="total"><span>الإجمالي</span><span>82,000 ل.س</span></div>
-          <div class="row" style="margin-top:10px;background:var(--brand-soft);border-color:var(--brand-line)"><span>الرصيد الحالي لأبو أحمد</span><b>عليه 150,000 ل.س</b></div>
-        </div>
-      </div>
+    <div class="strip">
+      <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg></div><h3>فواتير</h3></div>
+      <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L12 3 4 7l8 4 8-4z"/><path d="M4 7v10l8 4 8-4V7"/><path d="M12 11v10"/></svg></div><h3>مخزون</h3></div>
+      <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2 0 0 1 5 0c0 1.5-2.5 1.5-2.5 3"/></svg></div><h3>ديون بالليرة والدولار</h3></div>
+      <div class="it"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>تقارير</h3></div>
     </div>
   </div>
 </section>
@@ -248,7 +220,7 @@
     </div>
     <div class="note" style="text-align:start">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-      <div>عند أول تثبيت قد يعرض ويندوز رسالة «Windows protected your PC» لأن البرنامج جديد وغير موقّع رقمياً بعد. إذا حمّلت المثبّت من هذه الصفحة أو استلمته من البائع مباشرة، اضغط <b>More info</b> ثم <b>Run anyway</b>. وإذا وصلك الملف من مصدر آخر، لا تثبّته.</div>
+      <div>عند أول تثبيت قد يعرض ويندوز تحذيراً. تأكد إنك حمّلت الملف من هذه الصفحة أو استلمته من البائع مباشرة، وإذا وصلك من مصدر آخر لا تثبّته. للاستفسار تواصل معنا عبر واتساب.</div>
     </div>
   </div>
 </section>
