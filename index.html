@@ -47,6 +47,20 @@
   .btn-line{border-color:var(--line);background:#fff;color:var(--ink)}
   .btn-line:hover{border-color:var(--wine);color:var(--wine)}
 
+  /* a phone visitor cannot install a Windows program: there WhatsApp leads and the download comes second */
+  .on-phone{display:none}
+  @media(max-width:760px){
+    .on-pc{display:none}
+    .btn.on-phone{display:inline-flex}
+    p.on-phone{display:block}
+    .cta .btn,.get .row .btn{width:100%}
+    .wa{order:-1}
+    .cta .wa{background:var(--wine);border-color:var(--wine);color:#fff}
+    .cta .dl{background:#fff;border-color:var(--line);color:var(--ink)}
+    .get .row .wa{background:#fff;border-color:#fff;color:var(--wine-deep)}
+    .get .row .dl{background:transparent;border-color:rgba(255,255,255,.45);color:#fff}
+  }
+
   /* nav */
   .nav{position:sticky;top:0;z-index:10;background:rgba(252,250,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .nav .wrap{display:flex;align-items:center;gap:8px;min-height:68px}
@@ -63,6 +77,7 @@
   .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.25;font-weight:700;margin:0 0 20px}
   .hero .lead{font-size:clamp(17px,2vw,20px);color:var(--muted);margin:0 0 32px;max-width:34em}
   .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .hero .hint{margin:12px 0 0;color:var(--muted);font-size:14.5px}
   .hero .facts{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:15px;font-weight:600}
   @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:44px}.hero{padding-top:40px}}
 
@@ -79,6 +94,7 @@
   .r-total b{font-size:26px}
   .r-usd{color:var(--muted);font-size:14px;text-align:left}
   .r-profit{display:flex;justify-content:space-between;align-items:center;margin-top:16px;background:var(--profit-bg);color:var(--profit);border-radius:10px;padding:10px 14px;font-weight:700}
+  .r-profit small{display:block;font-weight:400;font-size:13px;line-height:1.5}
   .r-debt{margin-top:10px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:10px}
 
   @media (prefers-reduced-motion:no-preference){
@@ -104,7 +120,12 @@
   .shot .intro{color:#E7D3DB}
   .frame{background:#fff;border-radius:14px;padding:10px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
   .frame img{display:block;width:100%;height:auto;border-radius:8px}
-  .shot figcaption{margin-top:14px;color:#E7D3DB;font-size:14.5px}
+  .shot figure{margin:0}
+  .shot .note{margin:26px 0 0;color:#E7D3DB;font-size:14.5px}
+  .pair{display:grid;grid-template-columns:1.4fr 1fr;gap:44px;margin-top:64px;align-items:start}
+  .pair h3{font-size:23px;line-height:1.35;margin:0 0 6px}
+  .pair p{margin:0 0 20px;color:#E7D3DB}
+  @media(max-width:900px){.pair{grid-template-columns:1fr;gap:52px;margin-top:52px}}
 
   /* what it does: grouped like the program's own menu, not a card grid */
   .groups{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
@@ -159,7 +180,8 @@
       <a href="#features">شو بيعمل</a>
       <a href="#start">كيف تبلّش</a>
     </nav>
-    <a class="btn btn-main" href="#download">تحميل</a>
+    <a class="btn btn-main on-pc" href="#download">تحميل</a>
+    <a class="btn btn-main on-phone" href="https://wa.me/963934833077?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A." target="_blank" rel="noopener noreferrer">واتساب</a>
   </div>
 </header>
 
@@ -170,12 +192,16 @@
       <h1>اعرف ربحك الحقيقي،<br>بالليرة والدولار.</h1>
       <p class="lead">برنامج محاسبة لأي محل تجاري: فواتير بيع وشراء، مخزون، ديون الزباين والموردين بالعملتين، وربح محسوب على تكلفة البضاعة الحقيقية. كلو على جهازك، وبدون إنترنت.</p>
       <div class="cta">
-        <a class="btn btn-main" href="#download">
+        <a class="btn btn-main dl" href="#download">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
           تحميل لويندوز
         </a>
-        <a class="btn btn-line" href="https://wa.me/963934833077" target="_blank" rel="noopener noreferrer">اطلب مفتاح التفعيل</a>
+        <a class="btn btn-line wa" href="https://wa.me/963934833077?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A." target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+          اسألنا عالواتساب
+        </a>
       </div>
+      <p class="on-phone hint">البرنامج بيتثبّت على كمبيوتر ويندوز، مو عالموبايل.</p>
       <ul class="facts">
         <li>Windows 10 و 11</li>
         <li>شراء مرة وحدة أو اشتراك</li>
@@ -183,14 +209,14 @@
       </ul>
     </div>
 
-    <div class="receipt" role="img" aria-label="مثال فاتورة بيع: أربعة أصناف بمجموع 8,580 ليرة، أي 66 دولار، والربح منها 2,860 ليرة">
+    <div class="receipt" role="img" aria-label="مثال فاتورة بيع: أربعة أصناف بمجموع 8,580 ليرة، أي 66 دولار، والربح منها 2,860 ليرة يشوفه صاحب المحل فقط">
       <div class="r-head"><b>فاتورة بيع</b><span class="num">#1042</span></div>
       <div class="r-line r-step s1"><span>بنطال جينز Urban Line</span><span class="q">1 قطعة</span><span class="p"><span class="num">4,160</span> ل.س</span></div>
       <div class="r-line r-step s2"><span>قميص قطن Urban Line</span><span class="q">1 قطعة</span><span class="p"><span class="num">1,950</span> ل.س</span></div>
       <div class="r-line r-step s3"><span>أحمر شفاه مات Velora</span><span class="q">1 قطعة</span><span class="p"><span class="num">780</span> ل.س</span></div>
       <div class="r-line r-step s4"><span>كريم أساس Velora</span><span class="q">1 قطعة</span><span class="p"><span class="num">1,690</span> ل.س</span></div>
       <div class="r-total"><span>الإجمالي</span><div><b><span class="num">8,580</span> ل.س</b><div class="r-usd num">66.00 $</div></div></div>
-      <div class="r-profit"><span>ربحك من هالفاتورة</span><span><span class="num">2,860</span> ل.س</span></div>
+      <div class="r-profit"><span>ربحك من هالفاتورة<small>بتشوفو إنت بس، ما بينطبع للزبون</small></span><span><span class="num">2,860</span> ل.س</span></div>
       <div class="r-debt"><span>دين هالزبون الكلي</span><span><span class="num">12,400</span> ل.س + <span class="num">35 $</span></span></div>
     </div>
   </div>
@@ -200,10 +226,30 @@
   <div class="wrap">
     <h2>هيك بتطلع شاشة البيع</h2>
     <p class="intro">امسح الباركود أو اكتب اسم الصنف، والفاتورة بتنحسب لحالها: المجموع بالأرقام وبالحروف، وسعر الصرف.</p>
-    <figure class="frame" style="margin:0">
-      <img src="assets/app-sale.webp" width="1920" height="1200" loading="lazy" decoding="async" alt="شاشة فاتورة بيع في المحاسب الذكي: أربعة أصناف من محل ألبسة ومكياج، والإجمالي 8,580 ليرة مكتوباً بالحروف">
+    <figure class="frame">
+      <picture>
+        <source media="(max-width:760px)" srcset="assets/app-sale-phone.webp" width="900" height="1351">
+        <img src="assets/app-sale.webp" width="1920" height="1560" loading="lazy" decoding="async" alt="شاشة فاتورة بيع في المحاسب الذكي: أربعة أصناف من محل ألبسة ومكياج، والإجمالي 8,580 ليرة مكتوباً بالحروف">
+      </picture>
     </figure>
-    <figcaption>صورة حقيقية من البرنامج، ببيانات تجريبية.</figcaption>
+
+    <div class="pair">
+      <div>
+        <h3>ربحك بأي فترة بتختارها</h3>
+        <p>المبيعات ناقص تكلفة البضاعة ناقص المصروف. الرقم اللي بيضل إلك فعلاً.</p>
+        <figure class="frame">
+          <img src="assets/app-profit.webp" width="900" height="590" loading="lazy" decoding="async" alt="ملخص الفترة: صافي المبيعات 147,290 ليرة، المصروفات 6,050 ليرة، وصافي الربح 55,583 ليرة">
+        </figure>
+      </div>
+      <div>
+        <h3>كشف حساب لكل زبون</h3>
+        <p>شو أخد، شو دفع، وشو باقي عليه. بتطبعو أو بتبعتو عالواتساب.</p>
+        <figure class="frame">
+          <img src="assets/app-statement.webp" width="1000" height="976" loading="lazy" decoding="async" alt="كشف حساب عميل: فاتورتان ودفعة، والرصيد الحالي 5,140 ليرة، مع زرّي الطباعة والإرسال على واتساب">
+        </figure>
+      </div>
+    </div>
+    <p class="note">صور حقيقية من البرنامج، ببيانات تجريبية.</p>
   </div>
 </section>
 
@@ -223,7 +269,7 @@
       <div class="group">
         <h3>البضاعة</h3>
         <dl>
-          <dt>المخزون من الحركات</dt><dd>كل صنف داخل أو طالع مسجّل، فالكمية دايماً صح.</dd>
+          <dt>المخزون من الحركات</dt><dd>كل صنف داخل أو طالع مسجّل، وبتعرف وين راحت كل قطعة.</dd>
           <dt>تنبيه النقص</dt><dd>بيقلك أي صنف وصل لحد الطلب قبل ما يخلص.</dd>
           <dt>استيراد من إكسل</dt><dd>نزّل أصنافك وزباينك بملف واحد، بدل ما تكتبهم واحد واحد.</dd>
         </dl>
@@ -266,11 +312,11 @@
     <h2>حمّل المحاسب الذكي</h2>
     <p class="intro">نسخة Windows كاملة، بتشتغل بمفتاح تفعيل منا. شراء مرة وحدة مع تحديثات لسنة، أو اشتراك: اسألنا عن الخيار اللي بيناسبك.</p>
     <div class="row">
-      <a class="btn btn-main" href="https://github.com/osamakhallouf/smart-accountant/releases/download/v1.0.0/SmartAccountant-Setup-1.0.0.exe">
+      <a class="btn btn-main dl" href="https://github.com/osamakhallouf/smart-accountant/releases/download/v1.0.0/SmartAccountant-Setup-1.0.0.exe">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
         تحميل لويندوز
       </a>
-      <a class="btn btn-line" href="https://wa.me/963934833077" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-line wa" href="https://wa.me/963934833077?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A." target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
         اطلب مفتاح التفعيل
       </a>
@@ -287,7 +333,7 @@
       <a href="#program">البرنامج</a>
       <a href="#features">شو بيعمل</a>
       <a href="#download">تحميل</a>
-      <a href="https://wa.me/963934833077" target="_blank" rel="noopener noreferrer">واتساب</a>
+      <a href="https://wa.me/963934833077?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%A3%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A." target="_blank" rel="noopener noreferrer">واتساب</a>
     </nav>
   </div>
 </footer>
